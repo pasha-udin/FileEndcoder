@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Encoder</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div></div>
+  <main class="shell">
+    <header class="header">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">◆</span><span>FILE ENCODER</span></div>
+      <div class="version">LOCAL <span class="dot"></span> 2.1</div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">ЛОКАЛЬНОЕ ШИФРОВАНИЕ</div>
+      <h1>Защита файлов.<br><span>Без лишнего.</span></h1>
+      <p>Выбирай файл, устанавливай пароль и управляй доступом к своим данным.</p>
+    </section>
+    <section class="panel" aria-label="Шифрование файлов">
+      <div class="panel-title"><span class="panel-icon">▣</span><div><h2>Работа с файлом</h2><p>Шифрование и восстановление данных</p></div></div>
+      <button id="choose" class="dropzone" type="button">
+        <span class="drop-icon" aria-hidden="true">↑</span>
+        <span class="drop-text" id="filename">Выбрать файл</span>
+        <span class="drop-hint" id="filehint">Нажмите, чтобы открыть проводник</span>
+      </button>
+      <label for="password" class="field-label">ПАРОЛЬ</label>
+      <div class="password-wrap">
+        <input id="password" type="password" placeholder="Введите пароль" autocomplete="off" spellcheck="false">
+        <button id="toggle" class="eye" type="button" aria-label="Показать пароль">Показать</button>
+      </div>
+      <div class="actions">
+        <button id="encrypt" class="action primary" type="button">Зашифровать <span aria-hidden="true">↗</span></button>
+        <button id="decrypt" class="action secondary" type="button">Расшифровать <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-text">Готов к работе</span></div>
+    </section>
+    <footer><span>◈ &nbsp; Файлы обрабатываются на вашем устройстве</span><button id="motion" type="button" aria-pressed="false">Отключить анимацию</button></footer>
+  </main>
+</body>
+</html>
