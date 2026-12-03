@@ -1,45 +1,87 @@
-# File Encoder 2.1
+# File Encoder 2.4.1
 
-![File Encoder screenshot](assets/screenshot.png)
+**YOUR FILES. YOUR RULES.**
 
-**File Encoder** — настольное приложение для локального шифрования и расшифровки файлов по паролю. Интерфейс создан на HTML, CSS и JavaScript, а обработка файлов выполняется Python-кодом через pywebview.
+![Version](https://img.shields.io/badge/version-2.4.1-FFD500)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
+![Python](https://img.shields.io/badge/Python-3776AB)
+![Encryption](https://img.shields.io/badge/encryption-AES--256--GCM-FFD500)
 
-## Скачать для Windows
+File Encoder is a desktop application for local file and folder encryption with a modern yellow-and-black interface.
 
-1. Откройте вкладку **Releases** справа на странице репозитория.
-2. Выберите последний релиз и скачайте **FileEncoder.exe** в разделе **Assets**.
-3. Запустите скачанный файл двойным щелчком. Устанавливать Python не требуется.
-4. Выберите файл, введите пароль, нажмите **Зашифровать** или **Расшифровать**, затем выберите место сохранения.
+## Features
 
-> Ссылка на Releases появится после публикации первого релиза. Приложение рассчитано на Windows 10/11 с установленным Microsoft Edge WebView2 Runtime. Windows SmartScreen может предупредить о неизвестном издателе, поскольку EXE не подписан сертификатом.
+- AES-256-GCM authenticated encryption
+- Scrypt password-based key derivation
+- Streaming encryption for large files
+- File and folder encryption
+- Batch processing
+- Drag & Drop support
+- Password generator
+- Progress, speed and ETA
+- Operation cancellation
+- Dark and light themes
+- Legacy FENC1/FENC2 decryption
+- FENC3/FENC4 encryption formats
+- Local processing without uploading files to external servers
 
-## Возможности
+## What's new in 2.4.1
 
-- Локальная работа с файлами, без отправки на сервер.
-- Шифрование и расшифровка по паролю.
-- Адаптивный интерфейс с тёмно-голубым оформлением.
-- Выбор пути сохранения результата.
+- Fixed the "Too many objects" error when selecting a single file.
+- Improved compatibility with native file selection dialogs.
+- Updated the repository with current application source code.
+- Verified file and folder encryption and decryption on Windows.
+- Preserved the existing encryption formats and interface.
 
-## Сборка из исходников (Windows)
+## Download
 
-1. Установите Python и откройте папку проекта.
-2. **Добавьте ваш действующий `crypto_utils.py`** рядом с `main.py`. Он не включён в этот шаблон публикации, поскольку исходный файл не был предоставлен при подготовке пакета. Убедитесь, что он содержит функции `encrypt_file(path, password)` и `decrypt_file(path, password)`.
-3. Запустите `build_windows.bat`.
-4. Готовый файл появится в `dist/FileEncoder.exe`.
-5. Проверьте шифрование и расшифровку тестового файла перед публикацией.
+Download the latest Windows executable:
 
-Сборка использует PyInstaller `--onefile`, поэтому первый запуск может быть медленнее. Не выкладывайте в репозиторий личные файлы, пароли или ключи.
+https://github.com/pasha-udin/FileEndcoder/releases/latest
 
-## Публикация релиза на GitHub
+No Python installation is required when using the executable.
 
-1. Создайте публичный репозиторий `FileEncoder` и загрузите исходники из этой папки, включая `frontend/`, `assets/`, `main.py`, `requirements.txt`, `.gitignore`, `build_windows.bat` и ваш `crypto_utils.py` (если в нём нет секретов).
-2. На странице репозитория нажмите **Releases → Draft a new release**.
-3. Создайте тег `v2.1.0`, название `File Encoder 2.1 — Windows`.
-4. Прикрепите **именно собранный** `dist/FileEncoder.exe` как файл релиза.
-5. Нажмите **Publish release**. После этого кнопка скачивания будет доступна посетителям.
+## Run from source
 
-## Безопасность и ограничения
+```powershell
+git clone https://github.com/pasha-udin/FileEndcoder.git
+cd FileEndcoder
+py -m pip install -r requirements.txt
+py main.py
+```
 
-Формат шифрования и его криптографическая надёжность определяются содержимым `crypto_utils.py`, которое нужно отдельно проверить. Не используйте приложение как единственное хранилище важных данных без тестов восстановления. Большие файлы могут потреблять много оперативной памяти. Мобильная HTML-версия является демонстрацией интерфейса и не выполняет шифрование без Python API.
+## Build
 
-![Иконка приложения](assets/FileEncoder.png)
+Run:
+
+```powershell
+.\build_windows.bat
+```
+
+The executable will be available at:
+
+`dist/FileEncoder.exe`
+
+## Technologies
+
+- Python
+- HTML / CSS / JavaScript
+- PyWebView
+- Cryptography
+- PyInstaller
+
+## Security
+
+All encryption operations are performed locally.
+
+Use strong, randomly generated passwords. Lost passwords cannot be recovered. Always verify successful decryption before deleting original files.
+
+This project has not undergone an independent security audit.
+
+## Developer
+
+Myash
+
+---
+
+**FILE ENCODER — YOUR FILES. YOUR RULES.**
