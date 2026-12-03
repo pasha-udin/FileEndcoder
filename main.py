@@ -1,83 +1,69 @@
-from pathlib import Path
+"""File Encoder 2.4 desktop UI / native file-drop bridge."""
 import os
 import sys
-import shutil
-import tempfile
-import threading
+from pathlib import Path
 import webview
-from crypto_utils import encrypt_file, decrypt_file
+from crypto_utils import generate_password,check_password
+from core.task_manager import TaskManager
 
-BASE_DIR = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
-FRONTEND = BASE_DIR / 'frontend' / 'index.html'
+BASE_DIR=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parent))
+FRONTEND=BASE_DIR/'frontend'/'index.html'
 
 class FileEncoderAPI:
     def __init__(self):
-        self.window = None
-        self.lock = threading.Lock()
-        self.selected = None
+        self.window=None;self.tasks=TaskManager()
+    def choose_files(self):
+        result=self.window.create_file_dialog(webview.FileDialog.OPEN,allow_multiple=True)
+        return self.add_paths(result or [])
+    def choose_folder(self):
+        result=self.window.create_file_dialog(webview.FileDialog.FOLDER)
+        return self.add_paths(result or [])
 
-    def choose_file(self):
-        result = self.window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=False)
-        if not result:
-            return {'cancelled': True}
-        path = str(result[0])
-        if not os.path.isfile(path):
-            return {'error': 'Выбранный файл не существует.'}
-        self.selected = path
-        return {'name': os.path.basename(path), 'size': os.path.getsize(path), 'encrypted': path.lower().endswith('.enc')}
+    def add_paths(self, paths):
+        if paths is None:
+            paths = []
 
-    def process_file(self, mode, password):
-        if mode not in ('encrypt', 'decrypt'):
-            return {'error': 'Неизвестная операция.'}
-        if not isinstance(password, str) or not password:
-            return {'error': 'Введите пароль.'}
-        if not self.lock.acquire(blocking=False):
-            return {'error': 'Другая операция ещё выполняется.'}
+        elif isinstance(paths, (str, os.PathLike)):
+            paths = [paths]
+
+        elif isinstance(paths, (list, tuple)):
+            paths = list(paths)
+
+        else:
+            return {'error': 'Неверный формат списка файлов'}
+
+        if len(paths) > 1000:
+            return {'error': 'Слишком много объектов (максимум 1000)'}
+
         try:
-            source = self.selected
-            if not source or not os.path.isfile(source):
-                return {'error': 'Сначала выберите существующий файл.'}
-            if mode == 'decrypt' and not source.lower().endswith('.enc'):
-                return {'error': 'Для расшифровки выберите файл .enc.'}
-            name = os.path.basename(source)
-            suggested = name + '.enc' if mode == 'encrypt' else name[:-4]
-            chosen = self.window.create_file_dialog(
-                webview.FileDialog.SAVE,
-                directory=os.path.dirname(source),
-                save_filename=suggested,
-            )
-            if not chosen:
-                return {'cancelled': True}
-            destination = str(chosen[0]) if isinstance(chosen, (tuple, list)) else str(chosen)
-            if mode == 'encrypt' and not destination.lower().endswith('.enc'):
-                destination += '.enc'
-            if os.path.normcase(os.path.abspath(source)) == os.path.normcase(os.path.abspath(destination)):
-                return {'error': 'Нельзя перезаписывать исходный файл.'}
-            if os.path.exists(destination):
-                return {'error': 'Файл с таким именем уже существует. Выберите другое имя.'}
-            # Preserve the original crypto_utils format, while letting users choose a destination.
-            with tempfile.TemporaryDirectory(prefix='fileencoder_') as tmp:
-                temp_source = os.path.join(tmp, os.path.basename(source))
-                shutil.copyfile(source, temp_source)
-                result = (encrypt_file if mode == 'encrypt' else decrypt_file)(temp_source, password)
-                with open(result, 'rb') as inp, open(destination, 'xb') as out:
-                    shutil.copyfileobj(inp, out, length=1024 * 1024)
-            return {'success': True, 'name': os.path.basename(destination), 'path': destination}
-        except (ValueError, OSError) as exc:
+            return self.tasks.add([str(p) for p in paths])
+        except (OSError, ValueError) as exc:
             return {'error': str(exc)}
-        except Exception as exc:
-            return {'error': f'Не удалось выполнить операцию: {exc}'}
-        finally:
-            self.lock.release()
+    def clear_queue(self):
+        try:self.tasks.clear();return self.tasks.snapshot()
+        except ValueError as exc:return {'error':str(exc)}
+    def get_queue(self):return self.tasks.snapshot()
+    def generate_password(self):return {'password':generate_password()}
+    def check_password(self,password):return check_password(password)
+    def start_queue(self,mode,password):
+        folder=self.window.create_file_dialog(webview.FileDialog.FOLDER)
+        if not folder:return {'cancelled':True}
+        try:return self.tasks.start(mode,password,str(folder[0]))
+        except (ValueError,OSError) as exc:return {'error':str(exc)}
+    def cancel_operation(self):return self.tasks.stop()
 
-if __name__ == '__main__':
-    if not FRONTEND.is_file():
-        raise FileNotFoundError(f'Не найден интерфейс: {FRONTEND}')
-    api = FileEncoderAPI()
-    window = webview.create_window(
-        'File Encoder 2.1', FRONTEND.as_uri(), js_api=api,
-        width=1150, height=790, min_size=(850, 640),
-        background_color='#0c151b',
-    )
-    api.window = window
+if __name__=='__main__':
+    if not FRONTEND.is_file():raise FileNotFoundError(FRONTEND)
+    api=FileEncoderAPI()
+    window=webview.create_window('File Encoder 2.4',FRONTEND.as_uri(),js_api=api,
+        width=1150,height=810,min_size=(780,620),background_color='#0c151b')
+    api.window=window
+    def on_drop(event):
+        try:
+            paths=[str(p) for p in event.get('files',[])] if isinstance(event,dict) else [str(p) for p in event.files]
+            if paths:api.add_paths(paths)
+        except Exception:pass
+    # pywebview native drag/drop: avoids browser fakepath and sandbox restrictions.
+    if hasattr(window.events,'dropped'):
+        window.events.dropped+=on_drop
     webview.start(debug=False)

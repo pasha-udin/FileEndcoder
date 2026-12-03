@@ -2,42 +2,56 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>File Encoder</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>File Encoder 2.4 — Secure Workspace</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div></div>
-  <main class="shell">
-    <header class="header">
-      <div class="brand"><span class="brand-icon" aria-hidden="true">◆</span><span>FILE ENCODER</span></div>
-      <div class="version">LOCAL <span class="dot"></span> 2.1</div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>F</span><span>E</span><i></i></div>
+        <div class="brand-copy"><strong>FILE<span>ENCODER</span><span class="brand-period">.</span></strong><small>SECURE FILE WORKSPACE <span class="brand-slash">/</span> 2.4</small></div>
+      </div>
+      <div class="header-right"><span class="header-edition">DESKTOP EDITION <b>24</b></span><button id="settings-open" class="icon-button" type="button" aria-label="Открыть настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.91 1.91-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V20h-2.7v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06-1.91-1.91.06-.06A1.65 1.65 0 0 0 7.9 15a1.65 1.65 0 0 0-1.51-1H6.3v-2.7h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06 1.91-1.91.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V5.3H15v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06 1.91 1.91-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21v2.7h-.09a1.65 1.65 0 0 0-1.51 1z" transform="translate(-1.65 -1.65)"/></svg></button></div>
     </header>
-    <section class="hero">
-      <div class="eyebrow">ЛОКАЛЬНОЕ ШИФРОВАНИЕ</div>
-      <h1>Защита файлов.<br><span>Без лишнего.</span></h1>
-      <p>Выбирай файл, устанавливай пароль и управляй доступом к своим данным.</p>
-    </section>
-    <section class="panel" aria-label="Шифрование файлов">
-      <div class="panel-title"><span class="panel-icon">▣</span><div><h2>Работа с файлом</h2><p>Шифрование и восстановление данных</p></div></div>
-      <button id="choose" class="dropzone" type="button">
-        <span class="drop-icon" aria-hidden="true">↑</span>
-        <span class="drop-text" id="filename">Выбрать файл</span>
-        <span class="drop-hint" id="filehint">Нажмите, чтобы открыть проводник</span>
-      </button>
-      <label for="password" class="field-label">ПАРОЛЬ</label>
-      <div class="password-wrap">
-        <input id="password" type="password" placeholder="Введите пароль" autocomplete="off" spellcheck="false">
-        <button id="toggle" class="eye" type="button" aria-label="Показать пароль">Показать</button>
+    <section class="workspace">
+      <div class="hero" id="hero-banner">
+        <button id="hero-toggle" class="hero-toggle" type="button" aria-controls="hero-banner" aria-expanded="true" title="Свернуть приветствие"><span class="hero-toggle-label">СВЕРНУТЬ</span><span class="hero-toggle-arrow" aria-hidden="true">⌃</span></button>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL DATA PROTECTION <span class="eyebrow-number">/ 01</span></div>
+          <h1>ТВОИ ФАЙЛЫ.<br><em>ТВОИ ПРАВИЛА<span class="hero-dot">.</span></em></h1>
+          <p>Шифруй файлы и целые папки. Без облака, без компромиссов — полный контроль остаётся у тебя.</p>
+          <div class="hero-chips"><span><span class="chip-dot"></span> AES-256-GCM</span><span>FENC3 / FENC4</span><span>100% LOCAL</span></div>
+        </div>
+        <div class="hero-graphic" aria-hidden="true"><div class="graphic-ring ring-outer"></div><div class="graphic-ring ring-middle"></div><div class="graphic-ring ring-inner"></div><div class="graphic-lock"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="15" y="28" width="34" height="28" rx="2"/><path d="M22 28v-9a10 10 0 0 1 20 0v9"/><circle cx="32" cy="41" r="3"/><path d="M32 44v5"/></svg></div><span class="graphic-index">SECURITY<br>PROTOCOL 24</span></div>
+        <div class="hero-side-label" aria-hidden="true">ENCRYPT EVERYTHING — TRUST NOTHING</div>
       </div>
-      <div class="actions">
-        <button id="encrypt" class="action primary" type="button">Зашифровать <span aria-hidden="true">↗</span></button>
-        <button id="decrypt" class="action secondary" type="button">Расшифровать <span aria-hidden="true">↗</span></button>
+      <div class="content">
+        <div class="section-heading"><div class="section-title"><span class="section-index">01 /</span><div><h2>Добавить данные</h2><p>Начни с файлов или целой папки</p></div></div><span class="format-pill"><span class="live-dot"></span> ГОТОВО К РАБОТЕ</span></div>
+        <div id="dropzone" class="dropzone" role="group" aria-label="Перетаскивание файлов">
+          <div class="drop-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="drop-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M10 14h22l7 8h15v30H10z"/><path d="M32 30v17M23.5 38.5 32 47l8.5-8.5"/></svg></div>
+          <strong>ПЕРЕТАЩИ СЮДА</strong><span class="drop-subtitle">Файлы или папки — всё в одном месте</span>
+          <div class="drop-buttons"><button id="choose-files" type="button"><span class="button-plus">+</span> Выбрать файлы</button><button id="choose-folder" type="button"><span class="folder-symbol">▤</span> Выбрать папку</button></div>
+          <span class="drop-footnote">DRAG & DROP <span>•</span> LOCAL FILES ONLY</span>
+        </div>
+        <div class="queue-head"><div class="section-title"><span class="section-index">02 /</span><div><h2>Очередь <span id="queue-count" class="queue-count">(0)</span></h2><p>Управление обработкой файлов</p></div></div><button id="clear" type="button">ОЧИСТИТЬ <span>×</span></button></div>
+        <div id="queue" class="queue" aria-live="polite"><p class="empty">Очередь пуста</p></div>
+        <div class="password-section"><div class="field-head"><div class="section-title"><span class="section-index">03 /</span><div><label for="password">Ключ доступа</label><p>Надёжный пароль — основа защиты</p></div></div><span class="field-note"><span class="privacy-dot"></span> НИКУДА НЕ ОТПРАВЛЯЕТСЯ</span></div>
+          <div class="password-row"><span class="password-prefix" aria-hidden="true">•••</span><input id="password" type="password" placeholder="Введите или создайте пароль" autocomplete="off" spellcheck="false"><button id="toggle" class="input-action" type="button">Показать</button><button id="copy" class="input-action copy-action" type="button">⧉ Копировать</button></div>
+          <div class="password-tools"><button id="generate" type="button"><span>✳</span> СГЕНЕРИРОВАТЬ ПАРОЛЬ</button><span id="strength">Рекомендуется случайный пароль от 16 символов</span></div>
+        </div>
+        <div class="actions"><button id="encrypt" class="action primary" type="button"><span class="action-symbol">↗</span><span>ЗАШИФРОВАТЬ</span><span class="action-tail">01</span></button><button id="decrypt" class="action secondary" type="button"><span class="action-symbol">↙</span><span>РАСШИФРОВАТЬ</span><span class="action-tail">02</span></button></div>
+        <div class="progress-section" id="progress-section" hidden><div class="progress-top"><span>ОБЩИЙ ПРОГРЕСС</span><strong id="progress-percent">0%</strong></div><div class="progress-track"><div id="progress-fill"></div></div><div class="progress-bottom"><span id="progress-detail">Подготовка…</span><button id="cancel" type="button">✕ ОТМЕНИТЬ</button></div></div>
+        <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-text">Готов к работе</span><span class="status-right">SYSTEM / ONLINE</span></div>
       </div>
-      <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-text">Готов к работе</span></div>
     </section>
-    <footer><span>◈ &nbsp; Файлы обрабатываются на вашем устройстве</span><button id="motion" type="button" aria-pressed="false">Отключить анимацию</button></footer>
+    <footer><span>© FILE ENCODER / 2026</span><span>DESIGNED FOR PRIVACY <span class="footer-star">✳</span> BUILT FOR CONTROL</span><span>VERSION 2.4.0</span></footer>
   </main>
+  <div class="modal-backdrop" id="settings-modal" hidden><section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="modal-head"><div><span class="settings-eyebrow">PREFERENCES / 01</span><h2 id="settings-title">НАСТРОЙКИ<span>.</span></h2><p>Настрой рабочее пространство под себя</p></div><button id="settings-close" class="icon-button" type="button" aria-label="Закрыть">✕</button></div><div class="setting-block"><strong>ЦВЕТОВАЯ ТЕМА</strong><p>Одинаково выразительно в светлой и тёмной теме</p><div class="theme-options"><button id="theme-dark" class="theme-option" type="button"><span class="theme-swatch dark-swatch"></span> Тёмная <span class="theme-check">✓</span></button><button id="theme-light" class="theme-option" type="button"><span class="theme-swatch light-swatch"></span> Светлая <span class="theme-check">✓</span></button></div></div><div class="setting-block setting-row"><div><strong>АНИМАЦИИ</strong><p>Плавные переходы элементов интерфейса</p></div><button id="motion" class="switch" type="button">Включены</button></div><div class="settings-bottom"><span>FILE ENCODER / SETTINGS</span><span>24.0</span></div></section></div>
 </body>
 </html>
